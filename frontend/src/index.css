@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  @apply font-body antialiased;
+  background-color: theme("colors.ink.950");
+  color: theme("colors.parchment.100");
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.light body {
+  background-color: theme("colors.parchment.50");
+  color: theme("colors.ink.900");
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.brass.700");
+  border-radius: 999px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid theme("colors.brass.500");
+  outline-offset: 2px;
+}
+
+/* Typing indicator dots */
+@keyframes ledger-blink {
+  0%, 80%, 100% { opacity: 0.2; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dot {
+  animation: ledger-blink 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Markdown content inside chat bubbles */
+.markdown-body p { margin-bottom: 0.6em; }
+.markdown-body ul, .markdown-body ol { margin: 0.4em 0 0.6em 1.2em; }
+.markdown-body li { margin-bottom: 0.25em; }
+.markdown-body code {
+  background: rgba(201,166,103,0.12);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: theme("fontFamily.mono");
+  font-size: 0.9em;
+}
+.markdown-body pre {
+  background: rgba(0,0,0,0.35);
+  padding: 0.8em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 0.6em;
+}
+.markdown-body strong { font-weight: 600; }

@@ -1,0 +1,19 @@
+﻿# Backend
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.env
+backend/database/app.db
+backend/vectorstore/*
+backend/uploads/*
+!backend/vectorstore/.gitkeep
+!backend/uploads/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/.env
+frontend/dist/
+
+# General
+.DS_Store
+*.pyc
